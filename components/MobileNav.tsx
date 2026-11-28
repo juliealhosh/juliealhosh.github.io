@@ -5,26 +5,16 @@ import { usePathname } from 'next/navigation'
 import Link from './Link'
 import headerNavLinks from '@/data/headerNavLinks'
 import { isLinkActive } from '@/scripts/utils'
+import useMounted from './useMounted'
 
 const MobileNav = () => {
   const pathname = usePathname()
   const [navShow, setNavShow] = useState(false)
-  const [mounted, setMounted] = useState(false)
-
-  // Handle the body overflow style only on the client side
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useMounted()
 
   useEffect(() => {
-    if (mounted) {
-      if (navShow) {
-        document.body.style.overflow = 'hidden'
-      } else {
-        document.body.style.overflow = 'auto'
-      }
-    }
-  }, [navShow, mounted])
+    document.body.style.overflow = navShow ? 'hidden' : 'auto'
+  }, [navShow])
 
   const onToggleNav = () => {
     setNavShow((status) => !status)

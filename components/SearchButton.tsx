@@ -42,13 +42,20 @@ const SearchButton = () => {
       inputRef.current?.focus()
     } else {
       document.body.style.overflow = 'auto'
-      setQuery('')
     }
   }, [open])
 
+  const close = () => {
+    setOpen(false)
+    setQuery('')
+  }
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key === 'Escape') {
+        setOpen(false)
+        setQuery('')
+      }
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
@@ -70,7 +77,7 @@ const SearchButton = () => {
               aria-label="Close search"
               tabIndex={-1}
               className="absolute inset-0 h-full w-full cursor-default bg-black/60 backdrop-blur-sm"
-              onClick={() => setOpen(false)}
+              onClick={close}
             />
             <div
               role="dialog"
@@ -88,7 +95,7 @@ const SearchButton = () => {
                   placeholder="Search posts and projects..."
                   className="w-full border-none bg-transparent text-gray-900 placeholder-gray-400 dark:text-gray-100 dark:placeholder-gray-500 focus:outline-none focus:ring-0"
                 />
-                <button aria-label="Close search" onClick={() => setOpen(false)}>
+                <button aria-label="Close search" onClick={close}>
                   <XMarkIcon className="h-5 w-5 flex-shrink-0 text-gray-500 dark:text-gray-400" />
                 </button>
               </div>
@@ -107,7 +114,7 @@ const SearchButton = () => {
                       <Link
                         key={item.url}
                         href={item.url}
-                        onClick={() => setOpen(false)}
+                        onClick={close}
                         className="block rounded-md px-3 py-2 hover:bg-dusty/10 dark:hover:bg-dusty/10"
                       >
                         <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
@@ -131,7 +138,7 @@ const SearchButton = () => {
                       <a
                         key={item.url}
                         href={item.url}
-                        onClick={() => setOpen(false)}
+                        onClick={close}
                         className="block rounded-md px-3 py-2 hover:bg-dusty/10 dark:hover:bg-dusty/10"
                       >
                         <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
