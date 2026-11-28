@@ -2,7 +2,8 @@ const siteMetadata = {
   title: 'Julie Alhosh',
   author: 'Julie Alhosh',
   headerTitle: 'Julie Alhosh',
-  description: 'Personal Website',
+  description:
+    'Julie Alhosh is a Physical AI Research Scientist at Vention, working on reinforcement learning and robotic manipulation.',
   language: 'en-ca',
   theme: 'system', // system, dark or light
   siteUrl: 'https://juliealhosh.github.io',
@@ -14,7 +15,7 @@ const siteMetadata = {
   github: 'https://github.com/juliealhosh',
   linkedin: 'https://linkedin.com/in/julie-alhosh',
   locale: 'en-CA',
-  occupation: 'AI Developper',
+  occupation: 'Physical AI Research Scientist',
   company: 'Vention',
   companyLink: 'https://vention.io',
   comment: {

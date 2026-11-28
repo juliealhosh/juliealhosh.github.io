@@ -2,17 +2,14 @@ import skillsData from '@/data/skillsData'
 
 const SkillBadges = () => {
   return (
-    <div className="flex flex-wrap">
-      {skillsData.map((skill) => (
-        <span
-          key={skill.name}
-          className="mb-2 mr-2 rounded-sm px-2 py-1 text-xs font-medium text-gray-50"
-          style={{ background: skill.color }}
-        >
-          {skill.name}
-        </span>
+    <dl className="grid grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-[10rem_1fr]">
+      {skillsData.map((group) => (
+        <div key={group.label} className="contents">
+          <dt className="text-gray-500 dark:text-gray-400">{group.label}</dt>
+          <dd className="text-gray-800 dark:text-gray-200">{group.items.join(', ')}</dd>
+        </div>
       ))}
-    </div>
+    </dl>
   )
 }
 

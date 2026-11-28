@@ -1,49 +1,44 @@
 import Image from './Image'
-import Link from './Link'
-import ScrollReveal from './ScrollReveal'
 
-const Card = ({ title, description, imgSrc, href, index = 0 }) => (
-  <ScrollReveal className="md max-w-[544px] p-4 md:w-1/2" delay={(index % 4) * 50}>
-    <div
-      className={`group ${
-        imgSrc && 'h-full'
-      }  overflow-hidden rounded-md border-2 border-overlay1 border-opacity-60 transition-all duration-300 hover:-translate-y-1 hover:border-opacity-100 hover:shadow-xl`}
-    >
-      {imgSrc &&
-        (href ? (
-          <a href={href} aria-label={`Link to ${title}`} className="block overflow-hidden">
-            <Image
-              alt={title}
-              src={imgSrc}
-              className="object-cover object-center transition-transform duration-300 group-hover:scale-105 md:h-36 lg:h-48"
-              width={544}
-              height={306}
-            />
-          </a>
-        ) : (
+interface CardProps {
+  title: string
+  description: string
+  imgSrc?: string
+  href?: string
+  venue?: string
+}
+
+const Card = ({ title, description, imgSrc, href, venue }: CardProps) => {
+  const content = (
+    <div className="flex flex-col gap-4 py-6 sm:flex-row sm:gap-6">
+      {imgSrc && (
+        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded border border-gray-200 bg-gray-100 dark:border-gray-800 dark:bg-gray-900 sm:w-40">
           <Image
-            alt={title}
+            alt=""
             src={imgSrc}
-            className="object-cover object-center md:h-36 lg:h-48"
-            width={544}
-            height={306}
+            fill
+            sizes="(min-width: 640px) 160px, 100vw"
+            className="object-cover"
           />
-        ))}
-      <div className="p-6">
-        <h2 className="mb-3 text-gray-900 text-2xl font-bold leading-8 tracking-tight dark:text-gray-50">
-          {href ? (
-            // changed the following link so that it opens in the same tab
-            <a href={href} aria-label={`Link to ${title}`}>
-              {title}
-            </a>
-          ) : (
-            title
-          )}
-        </h2>
-        <p className="prose mb-3 max-w-none text-gray-900 dark:text-gray-50">{description}</p>
+        </div>
+      )}
+      <div className="min-w-0 space-y-1.5">
+        <h3 className="font-medium leading-snug text-gray-900 group-hover:underline group-hover:underline-offset-4 dark:text-gray-100">
+          {title}
+        </h3>
+        {venue && <p className="text-sm text-gray-500 dark:text-gray-400">{venue}</p>}
+        <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">{description}</p>
       </div>
     </div>
-  </ScrollReveal>
-)
+  )
+
+  return href ? (
+    <a href={href} className="group block">
+      {content}
+    </a>
+  ) : (
+    content
+  )
+}
 
 export default Card

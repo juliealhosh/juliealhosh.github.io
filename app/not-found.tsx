@@ -9,7 +9,7 @@ const links = [
   //   description: 'The main blog of this site.',
   //   icon: RssIcon,
   // },
-  { name: 'About', href: '/about', description: 'A little bit about me.', icon: UserCircleIcon },
+  { name: 'Home', href: '/', description: 'About me and my publications.', icon: UserCircleIcon },
   {
     name: 'Projects',
     href: '/projects',
