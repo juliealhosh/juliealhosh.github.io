@@ -57,10 +57,10 @@ export default function Home() {
         <Image
           src={siteMetadata.image}
           alt={siteMetadata.author}
-          width={160}
-          height={160}
+          width={176}
+          height={220}
           priority
-          className="h-28 w-28 shrink-0 rounded-full object-cover sm:h-40 sm:w-40"
+          className="h-[165px] w-[132px] shrink-0 rounded-2xl object-cover sm:h-[220px] sm:w-[176px]"
         />
       </section>
 
