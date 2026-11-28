@@ -1,4 +1,3 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
 'use client'
 
 import { usePathname } from 'next/navigation'
@@ -21,47 +20,32 @@ interface ListLayoutProps {
   pagination?: PaginationProps
 }
 
+const pageHref = (page: number) => (page === 1 ? '/blog' : `/blog/page/${page}`)
+
 function Pagination({ totalPages, currentPage }: PaginationProps) {
-  const pathname = usePathname()
-  const basePath = pathname.split('/')[1]
-  const prevPage = currentPage - 1 > 0
-  const nextPage = currentPage + 1 <= totalPages
+  const hasPrev = currentPage > 1
+  const hasNext = currentPage < totalPages
 
   return (
-    <div className="space-y-2 pb-8 pt-6 md:space-y-5">
-      <nav className="flex justify-between">
-        {!prevPage && (
-          <button className="cursor-auto disabled:opacity-50" disabled={!prevPage}>
-            Previous
-          </button>
-        )}
-        {prevPage && (
-          <Link
-            href={
-              currentPage - 1 === 1
-                ? `/blog/${basePath}/`
-                : `/blog/${basePath}/page/${currentPage - 1}`
-            }
-            rel="prev"
-          >
-            Previous
-          </Link>
-        )}
-        <span>
-          {currentPage} of {totalPages}
-        </span>
-        {!nextPage && (
-          <button className="cursor-auto disabled:opacity-50" disabled={!nextPage}>
-            Next
-          </button>
-        )}
-        {nextPage && (
-          <Link href={`/blog/${basePath}/page/${currentPage + 1}`} rel="next">
-            Next
-          </Link>
-        )}
-      </nav>
-    </div>
+    <nav className="flex justify-between pt-8 text-sm text-gray-600 dark:text-gray-400">
+      {hasPrev ? (
+        <Link href={pageHref(currentPage - 1)} rel="prev" className="text-plum">
+          &larr; Newer
+        </Link>
+      ) : (
+        <span />
+      )}
+      <span>
+        Page {currentPage} of {totalPages}
+      </span>
+      {hasNext ? (
+        <Link href={pageHref(currentPage + 1)} rel="next" className="text-plum">
+          Older &rarr;
+        </Link>
+      ) : (
+        <span />
+      )}
+    </nav>
   )
 }
 
@@ -73,92 +57,87 @@ export default function ListLayoutWithTags({
 }: ListLayoutProps) {
   const pathname = usePathname()
   const tagCounts = tagData as Record<string, number>
-  const tagKeys = Object.keys(tagCounts)
-  const sortedTags = tagKeys.sort((a, b) => tagCounts[b] - tagCounts[a])
-
+  const sortedTags = Object.keys(tagCounts).sort((a, b) => tagCounts[b] - tagCounts[a])
   const displayPosts = initialDisplayPosts.length > 0 ? initialDisplayPosts : posts
+  const currentTag = pathname.split('/tags/')[1]
+  const onBlog = !currentTag
 
-  const currentTag = pathname.split('/tags/')[1] // Extract current tag once
+  const filterClass = (active: boolean) =>
+    active
+      ? 'text-plum underline decoration-dusty/50 underline-offset-4'
+      : 'text-gray-600 hover:text-plum dark:text-gray-400 dark:hover:text-plum'
 
   return (
-    <>
-      <div>
-        <div className="pb-6 pt-6">
-          <h1 className="sm:hidden text-3xl font-extrabold leading-9 tracking-tight text-plum sm:text-4xl sm:leading-10 md:text-6xl md:leading-14">
-            {title}
-          </h1>
-        </div>
-        <div className="flex sm:space-x-24">
-          <div className="hidden max-h-screen h-full sm:flex flex-wrap bg-suface0 dark:bg-gray-800/50 shadow-2xl pt-5 dark:shadow-gray-400/50 rounded min-w-[280px] max-w-[280px] overflow-auto">
-            <div className="py-4 px-6">
-              {pathname.includes('/blog') ? ( // Simplified check
-                <h3 className="text-plum font-bold uppercase">All Posts</h3>
-              ) : (
+    <div className="space-y-10 py-12">
+      <div className="space-y-5">
+        <h1 className="text-3xl font-semibold tracking-tight text-gray-900 dark:text-gray-50">
+          {title}
+        </h1>
+        <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+          <li>
+            <Link
+              href="/blog"
+              className={filterClass(onBlog)}
+              aria-current={onBlog ? 'page' : undefined}
+            >
+              All posts
+            </Link>
+          </li>
+          {sortedTags.map((t) => {
+            const isActive = currentTag === slug(t)
+            return (
+              <li key={t}>
                 <Link
-                  href={`/blog`}
-                  className="font-bold uppercase text-gray-700 dark:text-gray-300 hover:yellow"
+                  href={`/tags/${slug(t)}`}
+                  className={filterClass(isActive)}
+                  aria-current={isActive ? 'page' : undefined}
                 >
-                  All Posts
+                  {t} <span className="text-gray-400 dark:text-gray-500">{tagCounts[t]}</span>
                 </Link>
-              )}
-              <ul>
-                {sortedTags.map((t) => {
-                  const isActive = currentTag === slug(t)
-                  return (
-                    <li key={t} className="my-3">
-                      <Link
-                        href={`/tags/${slug(t)}`}
-                        className={`py-2 px-3 uppercase text-sm font-medium ${isActive ? 'text-dusty font-bold' : 'text-fg hover:text-plum'}`}
-                        aria-label={`View posts tagged ${t}`}
-                        aria-current={isActive ? 'page' : undefined} // Improved accessibility
-                      >
-                        {`${t} (${tagCounts[t]})`}
-                      </Link>
-                    </li>
-                  )
-                })}
-              </ul>
-            </div>
-          </div>
-          <div>
-            <ul>
-              {displayPosts.map((post) => {
-                const { slug, title, date, tags, summary } = post
-                return (
-                  <li key={slug} className="py-5">
-                    <article className="space-y-2 flex flex-col xl:space-y-0">
-                      <dl>
-                        <dt className="sr-only">Published on</dt>
-                        <dd className="text-base font-medium leading-6 text-gray-500 dark:text-gray-400">
-                          <time dateTime={date}>{formatDate(date, siteMetadata.locale)}</time>
-                        </dd>
-                      </dl>
-                      <div className="space-y-3">
-                        <div>
-                          <h2 className="text-2xl font-bold leading-8 tracking-tight">
-                            <Link href={`/blog/${slug}`} className="text-plum">
-                              {title}
-                            </Link>
-                          </h2>
-                          <div className="flex flex-wrap">
-                            {tags?.map((tag) => (
-                              <Tag key={tag} text={tag} />
-                            ))}
-                          </div>
-                        </div>
-                        <div className="prose max-w-none text-muted">{summary}</div>
-                      </div>
-                    </article>
-                  </li>
-                )
-              })}
-            </ul>
-            {pagination && pagination.totalPages > 1 && (
-              <Pagination currentPage={pagination.currentPage} totalPages={pagination.totalPages} />
-            )}
-          </div>
-        </div>
+              </li>
+            )
+          })}
+        </ul>
       </div>
-    </>
+
+      <ul className="divide-y divide-gray-200 dark:divide-gray-800">
+        {displayPosts.map((post) => {
+          const { slug, title, date, tags, summary } = post
+          return (
+            <li key={slug} className="py-6">
+              <article className="space-y-2">
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  <time dateTime={date}>{formatDate(date, siteMetadata.locale)}</time>
+                </p>
+                <h2 className="text-xl font-medium leading-snug">
+                  <Link
+                    href={`/blog/${slug}`}
+                    className="text-gray-900 hover:text-plum dark:text-gray-100 dark:hover:text-plum"
+                  >
+                    {title}
+                  </Link>
+                </h2>
+                {summary && (
+                  <p className="max-w-2xl leading-relaxed text-gray-600 dark:text-gray-400">
+                    {summary}
+                  </p>
+                )}
+                {tags && tags.length > 0 && (
+                  <div className="flex flex-wrap pt-1">
+                    {tags.map((tag) => (
+                      <Tag key={tag} text={tag} />
+                    ))}
+                  </div>
+                )}
+              </article>
+            </li>
+          )
+        })}
+      </ul>
+
+      {pagination && pagination.totalPages > 1 && (
+        <Pagination currentPage={pagination.currentPage} totalPages={pagination.totalPages} />
+      )}
+    </div>
   )
 }

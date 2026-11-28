@@ -31,7 +31,7 @@ export default async function Page({ params }: { params: Params }) {
       posts={posts}
       initialDisplayPosts={initialDisplayPosts}
       pagination={pagination}
-      title="All Posts"
+      title="Blog"
     />
   )
 }

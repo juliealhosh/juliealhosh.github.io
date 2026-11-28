@@ -2,17 +2,12 @@ import { ReactNode } from 'react'
 import type { Post, Author } from '@/scripts/mdx'
 import Link from '@/components/Link'
 import PageTitle from '@/components/PageTitle'
-import SectionContainer from '@/components/SectionContainer'
 import Tag from '@/components/Tag'
 import siteMetadata from '@/data/siteMetadata'
 import ScrollTopAndComment from '@/components/ScrollTopAndComment'
 import PostImageLightbox from '@/components/PostImageLightbox'
-import ScrollReveal from '@/components/ScrollReveal'
-
-const editUrl = (path) => `${siteMetadata.siteRepo}/blob/main/data/${path}`
 
 const postDateTemplate: Intl.DateTimeFormatOptions = {
-  weekday: 'long',
   year: 'numeric',
   month: 'long',
   day: 'numeric',
@@ -26,94 +21,59 @@ interface LayoutProps {
   children: ReactNode
 }
 
-export default function PostLayout({ content, authorDetails, next, prev, children }: LayoutProps) {
-  const { slug, title, date, tags, summary } = content
+const navLink = 'text-gray-900 hover:text-plum dark:text-gray-100 dark:hover:text-plum'
+
+export default function PostLayout({ content, next, prev, children }: LayoutProps) {
+  const { title, date, tags } = content
 
   return (
-    <SectionContainer>
+    <article className="py-12">
       <ScrollTopAndComment />
-      <article>
-        <div className="xl:divide-y xl:divide-gray-200 xl:dark:divide-gray-700">
-          <ScrollReveal>
-            <header className="pt-6 xl:pb-6">
-              <div className="space-y-1 text-center">
-                <dl className="space-y-10">
-                  <div>
-                    <dt className="sr-only">Published on</dt>
-                    <dd className="text-base font-medium leading-6 text-gray-500 dark:text-gray-400">
-                      <time dateTime={date}>
-                        {new Date(date).toLocaleDateString(siteMetadata.locale, postDateTemplate)}
-                      </time>
-                    </dd>
-                  </div>
-                </dl>
-                <div>
-                  <PageTitle>{title}</PageTitle>
-                </div>
-              </div>
-            </header>
-          </ScrollReveal>
-          <div className="grid-rows-[auto_1fr] divide-y divide-gray-200 pb-8 dark:divide-gray-700 xl:grid xl:grid-cols-4 xl:gap-x-6 xl:divide-y-0">
-            <div className="divide-y divide-gray-200 dark:divide-gray-700 xl:col-span-3 xl:row-span-2 xl:pb-0">
-              <ScrollReveal
-                delay={50}
-                className="prose text-fg max-w-none pb-8 pt-10 dark:prose-invert"
-              >
-                <PostImageLightbox>{children}</PostImageLightbox>
-              </ScrollReveal>
-            </div>
-            <footer>
-              <div className="divide-gray-200 text-sm font-medium leading-5 dark:divide-gray-700 xl:col-start-1 xl:row-start-2 xl:divide-y">
-                {tags && (
-                  <div className="py-4 xl:py-8">
-                    <h2 className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
-                      Tags
-                    </h2>
-                    <div className="flex flex-wrap">
-                      {tags.map((tag) => (
-                        <Tag key={tag} text={tag} />
-                      ))}
-                    </div>
-                  </div>
-                )}
-                {(next || prev) && (
-                  <div className="flex justify-between py-4 xl:block xl:space-y-8 xl:py-8">
-                    {prev && prev.slug && (
-                      <div>
-                        <h2 className="text-xs uppercase tracking-wide text-muted">
-                          Previous Article
-                        </h2>
-                        <div className="text-dusty hover:text-dusty">
-                          <Link href={`/blog/${prev.slug}`}>{prev.title}</Link>
-                        </div>
-                      </div>
-                    )}
-                    {next && next.slug && (
-                      <div>
-                        <h2 className=" text-xs uppercase tracking-wide text-muted">
-                          Next Article
-                        </h2>
-                        <div className="text-dusty hover:text-dusty">
-                          <Link href={`/blog/${next.slug}`}>{next.title}</Link>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-              <div className="pt-4 xl:pt-8">
-                <Link
-                  href={`/blog/`}
-                  className="text-plum hover:text-dusty"
-                  aria-label="Back to the blog"
-                >
-                  &larr; Back to the blog
+      <header className="space-y-3 border-b border-gray-200 pb-8 dark:border-gray-800">
+        <p className="text-sm text-gray-500 dark:text-gray-400">
+          <time dateTime={date}>
+            {new Date(date).toLocaleDateString(siteMetadata.locale, postDateTemplate)}
+          </time>
+        </p>
+        <PageTitle>{title}</PageTitle>
+        {tags && tags.length > 0 && (
+          <div className="flex flex-wrap">
+            {tags.map((tag) => (
+              <Tag key={tag} text={tag} />
+            ))}
+          </div>
+        )}
+      </header>
+
+      <div className="prose max-w-3xl pb-10 pt-8 text-fg dark:prose-invert">
+        <PostImageLightbox>{children}</PostImageLightbox>
+      </div>
+
+      <footer className="space-y-8 border-t border-gray-200 pt-8 text-sm dark:border-gray-800">
+        {(next || prev) && (
+          <div className="grid gap-6 sm:grid-cols-2">
+            {prev && prev.slug && (
+              <div className="space-y-1">
+                <p className="text-gray-500 dark:text-gray-400">Previous post</p>
+                <Link href={`/blog/${prev.slug}`} className={navLink}>
+                  {prev.title}
                 </Link>
               </div>
-            </footer>
+            )}
+            {next && next.slug && (
+              <div className="space-y-1 sm:col-start-2 sm:text-right">
+                <p className="text-gray-500 dark:text-gray-400">Next post</p>
+                <Link href={`/blog/${next.slug}`} className={navLink}>
+                  {next.title}
+                </Link>
+              </div>
+            )}
           </div>
-        </div>
-      </article>
-    </SectionContainer>
+        )}
+        <Link href="/blog" className="inline-block text-plum hover:text-dusty">
+          &larr; Back to the blog
+        </Link>
+      </footer>
+    </article>
   )
 }
