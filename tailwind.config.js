@@ -33,6 +33,7 @@ module.exports = {
         plum: 'rgb(var(--color-plum) / <alpha-value>)',
         dusty: 'rgb(var(--color-dusty) / <alpha-value>)',
         page: 'rgb(var(--color-page) / <alpha-value>)',
+        surface: 'rgb(var(--color-surface) / <alpha-value>)',
       },
       keyframes: {
         fadeIn: {

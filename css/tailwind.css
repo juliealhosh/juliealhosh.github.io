@@ -6,6 +6,7 @@
    opacity modifiers work (e.g. decoration-dusty/50). */
 :root {
   --color-page: 250 249 248;
+  --color-surface: 255 255 255;
   --color-fg: 41 37 36;
   --color-muted: 120 113 108;
   --color-plum: 104 58 96;
@@ -14,6 +15,7 @@
 
 .dark {
   --color-page: 20 17 19;
+  --color-surface: 38 30 36;
   --color-fg: 231 229 228;
   --color-muted: 168 162 158;
   --color-plum: 198 176 192;

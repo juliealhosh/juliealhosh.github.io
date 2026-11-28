@@ -83,9 +83,9 @@ const SearchButton = () => {
               role="dialog"
               aria-modal="true"
               aria-label="Search"
-              className="relative mx-auto w-full max-w-lg overflow-hidden rounded-lg border border-gray-200 bg-white shadow-2xl dark:border-gray-700 dark:bg-gray-900"
+              className="relative mx-auto w-full max-w-lg overflow-hidden rounded-lg border border-gray-200 bg-surface shadow-2xl dark:border-plum/20"
             >
-              <div className="flex items-center gap-2 border-b border-gray-200 px-4 dark:border-gray-700 py-3">
+              <div className="flex items-center gap-2 border-b border-gray-200 px-4 py-3 dark:border-plum/15">
                 <MagnifyingGlassIcon className="h-5 w-5 flex-shrink-0 text-gray-500 dark:text-gray-400" />
                 <input
                   ref={inputRef}
