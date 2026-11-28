@@ -1,0 +1,169 @@
+% CV of Julie Alhosh
+%
+% Laid out so the PDF's text layer extracts cleanly for applicant tracking systems and
+% LLMs: single column, no icons, no tables or side-by-side columns, dates on the same
+% line as each heading, full URLs written out, Unicode-mapped fonts and no hyphenation.
+%
+% Build (from the repo root):
+%   pdflatex -output-directory=/tmp cv/CV.tex && cp /tmp/CV.pdf public/static/CV.pdf
+%   (run pdflatex twice if links or metadata look stale)
+
+\documentclass[10pt,letterpaper]{article}
+
+\pdfgentounicode=1
+\input{glyphtounicode}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage[hidelinks,unicode]{hyperref}
+
+\hypersetup{
+  pdftitle={Julie Alhosh - CV},
+  pdfauthor={Julie Alhosh},
+  pdfsubject={Curriculum vitae},
+  pdfkeywords={reinforcement learning, robotics, robotic manipulation, bin picking, behaviour cloning, physical AI},
+}
+
+% No hyphenation, ragged right: words never get split across lines.
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\raggedright
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-0.7em}\rule{\linewidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{0.9em}{0.45em}
+% Keep a section heading on the same page as its first entry.
+\pretocmd{\section}{\Needspace{7\baselineskip}}{}{}
+
+\setlist[itemize]{leftmargin=1.2em, itemsep=1pt, topsep=2pt, parsep=0pt, label=\textbullet}
+
+% \entry{Title}{Organization}{Dates}: title and dates on one line (dates never wrap),
+% organization on the next line. Extracts as "Title Dates" then "Organization".
+\newcommand{\entry}[3]{\Needspace{7\baselineskip}\textbf{#1}\hfill\mbox{#3}\par #2\par\vspace{1pt}}
+\newcommand{\gap}{\vspace{0.4em}}
+% One contact link that never breaks across lines, and the separator between links.
+\newcommand{\contact}[2]{\mbox{\href{#1}{#2}}}
+\newcommand{\sep}{\enspace|\enspace}
+
+\begin{document}
+
+{\LARGE\bfseries Julie Alhosh}\par
+\vspace{0.3em}
+Physical AI Research Scientist, Vention Inc., Montréal, Canada\par
+\vspace{0.3em}
+{\small
+\mbox{juliealhosh@gmail.com}\sep
+\contact{https://juliealhosh.github.io}{juliealhosh.github.io}\sep
+\contact{https://www.linkedin.com/in/julie-alhosh}{linkedin.com/in/julie-alhosh}\sep
+\contact{https://scholar.google.com/citations?user=tuaOcIYAAAAJ}{Google Scholar}\par}
+
+\section{Summary}
+Research scientist working on reinforcement learning and imitation learning for robots. At Vention, I build behaviour cloning and reinforcement learning models for bin picking and robotic arm manipulation. MSc in Computer Science from McGill University and Mila (Mobile Robotics Lab), with publications at RLDM 2025 and ICRA 2025.
+
+\section{Experience}
+
+\entry{Physical AI Research Scientist}{Vention Inc., Montréal}{Jul 2025 – Present}
+\begin{itemize}
+  \item Build behaviour cloning and reinforcement learning models for bin picking and robotic arm manipulation in industrial automation.
+  \item Integrate NVIDIA foundation models into the bin-picking pipeline and improve its speed, robustness and performance for real-world deployment.
+  \item Systematically evaluate how the pipeline generalizes to previously unseen part geometries and bin configurations.
+\end{itemize}
+\gap
+
+\entry{Graduate Researcher, Robotics and Machine Learning}{McGill University and Mila}{Sep 2021 – Jul 2025}
+\begin{itemize}
+  \item Designed and built BoatGym, a scalable simulation environment for reinforcement-learning-based adaptive sampling and path planning in aquatic environments.
+  \item Developed deep reinforcement learning models for adaptive sampling and temperature estimation that reduced the number of samples needed by 50\%.
+  \item Contributed to autonomous off-road mapless navigation using only vision and GPS (published at ICRA 2025).
+  \item Deployed and tested two robot platforms: a skid-steered Clearpath Husky and a BlueBoat autonomous surface vehicle.
+  \item Supervisor: Prof. David Meger.
+\end{itemize}
+\gap
+
+\entry{Projects in Robotics, Reinforcement Learning and Computer Vision}{McGill University}{Nov 2022 – May 2023}
+\begin{itemize}
+  \item Reproduced the paper ``Making Deep Q-learning Methods Robust to Time Discretization'' by implementing and testing the Deep Advantage Updating (DAU) and DQN algorithms (May 2023).
+  \item Developed and simulated robotic applications with ROS and Gazebo on the Kinova Gen3 Lite arm, implementing control and planning strategies and executing pick-and-place tasks in simulation (Dec 2022).
+  \item Reproduced the paper ``Robust Adversarial Reinforcement Learning'' (RARL) by implementing and testing the approach with TD3 and PPO (Dec 2022).
+  \item Designed and implemented a method for generating bird's-eye-view (BEV) representations from tilted-camera video footage (Nov 2022).
+\end{itemize}
+\gap
+
+\entry{Research Assistant, Reinforcement Learning}{McGill University}{Nov 2021 – Jun 2022}
+\begin{itemize}
+  \item Proved the convergence of the statistical Hamilton–Jacobi–Bellman (HJB) loss and the quantile imputation strategy for continuous-time distributional reinforcement learning (published at RLDM 2025).
+  \item Studied state-of-the-art distributional and continuous-time reinforcement learning methods.
+  \item Supervisor: Prof. David Meger.
+\end{itemize}
+\gap
+
+\entry{Research Assistant, Mathematics (Algebraic Geometry)}{McGill University}{2020, 2021}
+\begin{itemize}
+  \item Proved that Kontsevich's flows on two-dimensional quasi-homogeneous Poisson structures are trivial.
+  \item Extended the starproduct SageMath package for Poisson brackets and their quantizations by implementing the action of GRT on Poisson structures.
+  \item Supervisor: Prof. Brent Pym.
+\end{itemize}
+\gap
+
+\entry{Teaching Assistant}{McGill University}{2020 – 2023}
+\begin{itemize}
+  \item COMP 424 Artificial Intelligence (Fall 2023).
+  \item COMP 546 Computational Perception (Fall 2022).
+  \item COMP 302 Programming Languages and Paradigms (Fall 2020).
+\end{itemize}
+
+\section{Education}
+
+\entry{MSc in Computer Science}{McGill University and Mila, Mobile Robotics Lab}{Sep 2022 – Dec 2024}
+\begin{itemize}
+  \item Thesis: Learning-based active sampling and modeling of aquatic environments.
+  \item Supervisor: Prof. David Meger. CGPA: 4.0 / 4.0.
+\end{itemize}
+\gap
+
+\entry{BSc in Honours Mathematics and Computer Science}{McGill University}{Sep 2018 – Apr 2021}
+\begin{itemize}
+  \item First Class Honours with distinction. CGPA: 3.87 / 4.0.
+\end{itemize}
+
+\section{Publications}
+\begin{itemize}[itemsep=4pt]
+  \item Julie Alhosh, Harley Wiltzer and David Meger. Tractable Representations for Convergent Approximation of Distributional HJB Equations. Multi-disciplinary Conference on Reinforcement Learning and Decision Making (RLDM), Dublin, Ireland, 2025. \url{https://arxiv.org/abs/2503.05563}
+  \item Jean-François Tremblay, Julie Alhosh, Louis Petit, Faraz Lotfi, Lara Landauro and David Meger. Topological Mapping for Traversability-Aware Long-Range Navigation in Off-Road Terrain. IEEE International Conference on Robotics and Automation (ICRA), 2025, pages 14850–14856. \url{https://arxiv.org/abs/2410.01925}
+\end{itemize}
+
+\section{Skills}
+\begin{itemize}
+  \item Languages: Python, C/C++, Bash.
+  \item Machine learning: PyTorch, JAX, NumPy, OpenCV, Gymnasium, Hugging Face.
+  \item Robotics and simulation: ROS/ROS2, MuJoCo, Gazebo.
+  \item Infrastructure: Linux, Docker, Git, HPC clusters (Slurm), AWS.
+\end{itemize}
+
+\section{Professional Activities}
+\begin{itemize}
+  \item Reviewer: ICRA 2024, ICRA 2025, ICRA 2026, IROS 2025.
+  \item Marine Robotics Workshop and Field Trials, Bellairs Research Institute, Holetown, Barbados (2023, 2024, 2025).
+  \item NSERC Canadian Robotics Network (NCRN) Field Trials, Gull Lake, Ontario, Canada (2023, 2024).
+  \item Certificate: Trustworthy and Responsible AI Learning Certificate, Mila (Mar 2024).
+  \item Cornell, Maryland, Max Planck Pre-doctoral Research School (CMMRS), Max Planck Institute for Software Systems, Saarbrücken, Germany (2020).
+  \item CVR-VISTA Vision Science Summer School, Centre for Vision Research, York University, Toronto, Canada (2020).
+\end{itemize}
+
+\section{Awards and Scholarships}
+\begin{itemize}
+  \item Excellence Bursary for Computer Science, Ministère de l'Enseignement supérieur (Québec), \$1,000 (Jun 2021).
+  \item ISM Undergraduate Summer Scholarship, \$5,000 (May 2021).
+  \item FRQNT Supplement to the NSERC USRA, \$1,500 (Aug 2020).
+  \item NSERC Undergraduate Student Research Award, \$7,000 (May 2020).
+  \item Heather Munroe-Blum Leadership Award, \$47,000 (Sep 2018).
+\end{itemize}
+
+\end{document}

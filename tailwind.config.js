@@ -26,43 +26,45 @@ module.exports = {
       },
       colors: {
         primary: colors.cyan,
-        gray: colors.gray,
+        gray: colors.stone,
+        // Theme colors; values switch between light and dark mode in css/tailwind.css
+        fg: 'rgb(var(--color-fg) / <alpha-value>)',
+        muted: 'rgb(var(--color-muted) / <alpha-value>)',
+        plum: 'rgb(var(--color-plum) / <alpha-value>)',
+        dusty: 'rgb(var(--color-dusty) / <alpha-value>)',
+        page: 'rgb(var(--color-page) / <alpha-value>)',
+        surface: 'rgb(var(--color-surface) / <alpha-value>)',
+      },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: 0, transform: 'translateY(6px)' },
+          '100%': { opacity: 1, transform: 'translateY(0)' },
+        },
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.3s ease-out',
       },
       typography: () => ({
         DEFAULT: {
           css: {
             a: {
-              color: '#996699',
+              color: 'rgb(var(--color-plum))',
+              textDecorationColor: 'rgb(var(--color-dusty) / 0.5)',
+              textUnderlineOffset: '3px',
               '&:hover': {
-                color: '#993399',
+                color: 'rgb(var(--color-dusty))',
               },
             },
-            'h1,h3,h4,h5,h6': {
-              color: '#6699cc',
-            },
-            h2: {
-              color: '#6666cc',
-            },
             code: {
-              color: '#FFABAB',
-            },
-            body: {
-              color: '#cdd6f4',
+              color: 'rgb(var(--color-plum))',
             },
             blockquote: {
-              color: '#f5e0dc',
-            },
-            strong: {
-              color: '##74c7ec',
+              borderLeftColor: 'rgb(var(--color-dusty) / 0.6)',
             },
           },
         },
       }),
     },
   },
-  plugins: [
-    require('@tailwindcss/forms'),
-    require('@tailwindcss/typography'),
-    require('@catppuccin/tailwindcss'),
-  ],
+  plugins: [require('@tailwindcss/forms'), require('@tailwindcss/typography')],
 }

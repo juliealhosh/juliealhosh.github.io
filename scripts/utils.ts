@@ -13,6 +13,9 @@ export const formatDate = (date: string, locale = 'en-US') => {
   return now
 }
 
+export const isLinkActive = (pathname: string, href: string): boolean =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href)
+
 export const slugify = (text: string): string => {
   return text
     .toString()

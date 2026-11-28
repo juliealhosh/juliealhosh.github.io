@@ -1,68 +1,89 @@
-import Link from '@/components/Link'
 import Image from 'next/image'
+import Link from '@/components/Link'
+import SkillBadges from '@/components/SkillBadges'
 import siteMetadata from '@/data/siteMetadata'
+import projectsData from '@/data/projectsData'
+
+const publications = projectsData.filter((p) => p.type === 'paper')
+
+const links = [
+  { label: 'CV (PDF)', href: '/static/CV.pdf' },
+  { label: 'Google Scholar', href: siteMetadata.googlescholar },
+  { label: 'LinkedIn', href: siteMetadata.linkedin },
+]
+
+const inlineLink =
+  'text-plum underline decoration-dusty/40 underline-offset-4 transition-colors hover:decoration-dusty'
 
 export default function Home() {
   return (
-    <>
-      <div className="fade-in banner flex flex-1 flex-row flex-wrap justify-between px-6 py-10 dark:text-gray-50 lg:px-10">
-        <div className="flex flex-col justify-center">
-          <Image
-            src={siteMetadata.image}
-            alt="avatar"
-            width={200}
-            height={200}
-            className="rounded-full"
-          />
-          <h1 className="text-5xl text-gray-900 font-bold dark:text-gray-50 lg:text-4xl mt-6">
-            {siteMetadata.author}
-          </h1>
-          <p className="my-2 text-gray-900 lg:my-4 lg:text-3xl dark:text-gray-50">
-            {siteMetadata.occupation} at {siteMetadata.company}
-          </p>
-        </div>
-
-        <div className="flex justify-start">
-          <div className="grid grid-cols-1 grid-rows-2 gap-8 py-12">
-            <div className="my-2 grid items-start gap-8">
-              <div className="group relative">
-                <div className="animate-tilt absolute -inset-0.5 rounded-lg bg-gradient-to-r from-pink-600 to-purple-600 opacity-50 blur transition duration-1000 group-hover:opacity-100 group-hover:duration-200"></div>
-                <Link href="/projects">
-                  <span className="relative flex items-center divide-x divide-gray-600 rounded-lg bg-gray-50 px-7 py-4 leading-none dark:bg-black">
-                    <span className="flex items-center space-x-5">
-                      {/* <SocialIcon kind="educative" href={/projects} size={6}/> */}
-                      <span className="pr-6 text-gray-900 dark:text-gray-100">
-                        📚 What I worked on
-                      </span>
-                    </span>
-                    <span className="pl-6 text-indigo-400 transition duration-200 group-hover:text-purple-400 dark:group-hover:text-purple-300">
-                      Projects&nbsp;→
-                    </span>
-                  </span>
-                </Link>
-              </div>
-            </div>
-            <div className="my-2 grid items-start gap-8">
-              <div className="group relative">
-                <div className="animate-tilt absolute -inset-0.5 rounded-lg bg-gradient-to-r from-purple-600 to-blue-600 opacity-50 blur transition duration-1000 group-hover:opacity-100 group-hover:duration-200"></div>
-                <Link href="/about">
-                  <span className="relative flex items-center divide-x divide-gray-600 rounded-lg bg-gray-50 px-7 py-4 leading-none dark:bg-black">
-                    <span className="flex items-center space-x-5">
-                      {/* <SocialIcon kind="book" href="/about" size={6} /> */}
-                      <span className="pr-6 text-gray-900 dark:text-gray-100">
-                        🪪 Resume and more info
-                      </span>
-                    </span>
-                    <span className="pl-6 text-indigo-400 transition duration-200 group-hover:text-purple-400 dark:group-hover:text-purple-300">
-                      About&nbsp;→
-                    </span>
-                  </span>
-                </Link>
-              </div>
-            </div>
+    <div className="space-y-14 py-12">
+      <section className="flex flex-col-reverse gap-8 sm:flex-row sm:items-start sm:justify-between">
+        <div className="max-w-xl space-y-5">
+          <div>
+            <h1 className="text-3xl font-semibold tracking-tight text-gray-900 dark:text-gray-50">
+              {siteMetadata.author}
+            </h1>
+            <p className="mt-1 text-gray-600 dark:text-gray-400">
+              {siteMetadata.occupation},{' '}
+              <a href={siteMetadata.companyLink} className={inlineLink}>
+                {siteMetadata.company}
+              </a>
+            </p>
           </div>
+          <div className="space-y-4 leading-relaxed text-gray-700 dark:text-gray-300">
+            <p>
+              I work on machine learning for robots, mostly reinforcement learning. At Vention, I
+              build behaviour cloning and RL models for bin picking and robotic arm manipulation in
+              industrial automation.
+            </p>
+            <p>
+              I did my MSc in Computer Science at McGill University with Prof. David Meger in the
+              Mobile Robotics Lab. My research there covered continuous-time distributional RL and
+              learning-based sampling for robots in aquatic environments.
+            </p>
+            <p>I like work that connects theory with robots running in the real world.</p>
+          </div>
+          <ul className="flex flex-wrap items-baseline gap-x-5 gap-y-2 text-sm">
+            {links.map((link) => (
+              <li key={link.label} className={link.label.startsWith('CV') ? 'text-base' : ''}>
+                <Link href={link.href} className={inlineLink}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-      </div>
-    </>
+        <Image
+          src={siteMetadata.image}
+          alt={siteMetadata.author}
+          width={176}
+          height={220}
+          priority
+          className="h-[165px] w-[132px] shrink-0 rounded-2xl object-cover sm:h-[220px] sm:w-[176px]"
+        />
+      </section>
+
+      <section>
+        <h2 className="mb-6 text-lg font-semibold text-plum">Publications</h2>
+        <ul className="space-y-6">
+          {publications.map((pub) => (
+            <li key={pub.title}>
+              <a href={pub.href} className="group block">
+                <p className="font-medium leading-snug text-gray-900 group-hover:text-plum dark:text-gray-100 dark:group-hover:text-plum">
+                  {pub.title}
+                </p>
+                <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{pub.venue}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="mb-5 text-lg font-semibold text-plum">Tools</h2>
+        <SkillBadges />
+      </section>
+    </div>
   )
 }

@@ -21,7 +21,7 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
       <article>
         <div>
           <header>
-            <div className="space-y-1 text-text border-b border-gray-200 pb-10 text-center dark:border-gray-700">
+            <div className="space-y-1 text-fg border-b border-gray-200 pb-10 text-center dark:border-gray-700">
               <div>
                 <PageTitle>{title}</PageTitle>
               </div>
@@ -29,14 +29,14 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
           </header>
           <div className="grid-rows-[auto_1fr] divide-y divide-gray-200 pb-8 dark:divide-gray-700 xl:divide-y-0">
             <div className="divide-y divide-gray-200 dark:divide-gray-700 xl:col-span-3 xl:row-span-2 xl:pb-0">
-              <div className="prose text-text max-w-none pb-8 pt-10 dark:prose-invert">
+              <div className="prose text-fg max-w-none pb-8 pt-10 dark:prose-invert">
                 {children}
                 <div className="flex space-x-1 pt-5 flex-wrap">
                   Tags:
                   {tags.map((tag, index) => (
                     <span
                       key={index}
-                      className="inline-flex items-center gap-x-1.5 rounded-md bg-base px-2 py-1 text-xs font-medium text-text"
+                      className="inline-flex items-center gap-x-1.5 rounded-md bg-gray-100 px-2 py-1 text-xs font-medium text-gray-900 dark:bg-gray-800 dark:text-gray-100"
                     >
                       <svg
                         className="fill-blue w-3 h-3"
@@ -57,7 +57,7 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
                   <div className="pt-4 xl:pt-8">
                     <Link
                       href={`/blog/${prev.slug}`}
-                      className="text-pink hover:text-teal"
+                      className="text-plum hover:text-dusty"
                       aria-label={`Previous post: ${prev.title}`}
                     >
                       &larr {prev.title}
@@ -68,7 +68,7 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
                   <div className="pt-4 xl:pt-8">
                     <Link
                       href={`/blog/${next.slug}`}
-                      className="text-pink hover:text-teal"
+                      className="text-plum hover:text-dusty"
                       aria-label={`Next post: ${next.title}`}
                     >
                       {next.title} &rarr;

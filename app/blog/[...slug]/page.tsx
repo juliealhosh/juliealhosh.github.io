@@ -1,5 +1,4 @@
 import 'css/prism.css'
-import 'katex/dist/katex.css'
 import type { Metadata } from 'next'
 import siteMetadata from '@/data/siteMetadata'
 import PageTitle from '@/components/PageTitle'

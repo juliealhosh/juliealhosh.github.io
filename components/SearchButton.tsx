@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/20/solid'
 import Link from './Link'
 
@@ -41,13 +42,20 @@ const SearchButton = () => {
       inputRef.current?.focus()
     } else {
       document.body.style.overflow = 'auto'
-      setQuery('')
     }
   }, [open])
 
+  const close = () => {
+    setOpen(false)
+    setQuery('')
+  }
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false)
+      if (e.key === 'Escape') {
+        setOpen(false)
+        setQuery('')
+      }
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
@@ -60,84 +68,96 @@ const SearchButton = () => {
   return (
     <>
       <button aria-label="Search" onClick={() => setOpen(true)}>
-        <MagnifyingGlassIcon className="h-5 w-5 text-gray-900 hover:text-violet-400 dark:text-gray-200 dark:hover:text-violet-200" />
+        <MagnifyingGlassIcon className="h-5 w-5 text-gray-700 hover:text-plum dark:text-gray-300 dark:hover:text-plum" />
       </button>
-      {open && (
-        <div className="fixed inset-0 z-20 px-4 pt-24">
-          <button
-            aria-label="Close search"
-            tabIndex={-1}
-            className="absolute inset-0 h-full w-full cursor-default bg-black/50"
-            onClick={() => setOpen(false)}
-          />
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Search"
-            className="relative mx-auto w-full max-w-lg overflow-hidden rounded-lg bg-base shadow-lg"
-          >
-            <div className="flex items-center gap-2 border-b border-overlay1 px-4 py-3">
-              <MagnifyingGlassIcon className="h-5 w-5 flex-shrink-0 text-subtext0" />
-              <input
-                ref={inputRef}
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search posts and projects..."
-                className="w-full border-none bg-transparent text-text placeholder-subtext0 focus:outline-none focus:ring-0"
-              />
-              <button aria-label="Close search" onClick={() => setOpen(false)}>
-                <XMarkIcon className="h-5 w-5 flex-shrink-0 text-subtext0" />
-              </button>
-            </div>
-            <div className="max-h-80 overflow-y-auto p-2">
-              {results.length === 0 && (
-                <p className="px-3 py-4 text-sm text-subtext0">No results found.</p>
-              )}
-              {postResults.length > 0 && (
-                <>
-                  <p className="px-3 pb-1 pt-2 text-xs uppercase tracking-wide text-subtext0">
-                    Posts
+      {open &&
+        createPortal(
+          <div className="fixed inset-0 z-20 px-4 pt-24">
+            <button
+              aria-label="Close search"
+              tabIndex={-1}
+              className="absolute inset-0 h-full w-full cursor-default bg-black/60 backdrop-blur-sm"
+              onClick={close}
+            />
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Search"
+              className="relative mx-auto w-full max-w-lg overflow-hidden rounded-lg border border-gray-200 bg-surface shadow-2xl dark:border-plum/20"
+            >
+              <div className="flex items-center gap-2 border-b border-gray-200 px-4 py-3 dark:border-plum/15">
+                <MagnifyingGlassIcon className="h-5 w-5 flex-shrink-0 text-gray-500 dark:text-gray-400" />
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search posts and projects..."
+                  className="w-full border-none bg-transparent text-gray-900 placeholder-gray-400 dark:text-gray-100 dark:placeholder-gray-500 focus:outline-none focus:ring-0"
+                />
+                <button aria-label="Close search" onClick={close}>
+                  <XMarkIcon className="h-5 w-5 flex-shrink-0 text-gray-500 dark:text-gray-400" />
+                </button>
+              </div>
+              <div className="max-h-80 overflow-y-auto p-2">
+                {results.length === 0 && (
+                  <p className="px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
+                    No results found.
                   </p>
-                  {postResults.map((item) => (
-                    <Link
-                      key={item.url}
-                      href={item.url}
-                      onClick={() => setOpen(false)}
-                      className="block rounded-md px-3 py-2 hover:bg-overlay1"
-                    >
-                      <p className="text-sm font-medium text-text">{item.title}</p>
-                      {item.summary && (
-                        <p className="truncate text-xs text-subtext0">{item.summary}</p>
-                      )}
-                    </Link>
-                  ))}
-                </>
-              )}
-              {projectResults.length > 0 && (
-                <>
-                  <p className="px-3 pb-1 pt-2 text-xs uppercase tracking-wide text-subtext0">
-                    Projects
-                  </p>
-                  {projectResults.map((item) => (
-                    <a
-                      key={item.url}
-                      href={item.url}
-                      onClick={() => setOpen(false)}
-                      className="block rounded-md px-3 py-2 hover:bg-overlay1"
-                    >
-                      <p className="text-sm font-medium text-text">{item.title}</p>
-                      {item.summary && (
-                        <p className="truncate text-xs text-subtext0">{item.summary}</p>
-                      )}
-                    </a>
-                  ))}
-                </>
-              )}
+                )}
+                {postResults.length > 0 && (
+                  <>
+                    <p className="px-3 pb-1 pt-2 text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                      Posts
+                    </p>
+                    {postResults.map((item) => (
+                      <Link
+                        key={item.url}
+                        href={item.url}
+                        onClick={close}
+                        className="block rounded-md px-3 py-2 hover:bg-dusty/10 dark:hover:bg-dusty/10"
+                      >
+                        <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                          {item.title}
+                        </p>
+                        {item.summary && (
+                          <p className="truncate text-xs text-gray-500 dark:text-gray-400">
+                            {item.summary}
+                          </p>
+                        )}
+                      </Link>
+                    ))}
+                  </>
+                )}
+                {projectResults.length > 0 && (
+                  <>
+                    <p className="px-3 pb-1 pt-2 text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">
+                      Projects
+                    </p>
+                    {projectResults.map((item) => (
+                      <a
+                        key={item.url}
+                        href={item.url}
+                        onClick={close}
+                        className="block rounded-md px-3 py-2 hover:bg-dusty/10 dark:hover:bg-dusty/10"
+                      >
+                        <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
+                          {item.title}
+                        </p>
+                        {item.summary && (
+                          <p className="truncate text-xs text-gray-500 dark:text-gray-400">
+                            {item.summary}
+                          </p>
+                        )}
+                      </a>
+                    ))}
+                  </>
+                )}
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   )
 }

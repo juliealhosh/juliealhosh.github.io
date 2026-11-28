@@ -1,27 +1,20 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import Link from './Link'
 import headerNavLinks from '@/data/headerNavLinks'
+import { isLinkActive } from '@/scripts/utils'
+import useMounted from './useMounted'
 
 const MobileNav = () => {
+  const pathname = usePathname()
   const [navShow, setNavShow] = useState(false)
-  const [mounted, setMounted] = useState(false)
-
-  // Handle the body overflow style only on the client side
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useMounted()
 
   useEffect(() => {
-    if (mounted) {
-      if (navShow) {
-        document.body.style.overflow = 'hidden'
-      } else {
-        document.body.style.overflow = 'auto'
-      }
-    }
-  }, [navShow, mounted])
+    document.body.style.overflow = navShow ? 'hidden' : 'auto'
+  }, [navShow])
 
   const onToggleNav = () => {
     setNavShow((status) => !status)
@@ -36,7 +29,7 @@ const MobileNav = () => {
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 20 20"
           fill="currentColor"
-          className="text-text h-8 w-8"
+          className="text-fg h-8 w-8"
         >
           <path
             fillRule="evenodd"
@@ -71,7 +64,12 @@ const MobileNav = () => {
             <div key={link.title} className="px-12 py-4">
               <Link
                 href={link.href}
-                className="text-2xl font-bold tracking-widest text-gray-900 dark:text-gray-50"
+                aria-current={isLinkActive(pathname, link.href) ? 'page' : undefined}
+                className={`text-2xl font-bold tracking-widest ${
+                  isLinkActive(pathname, link.href)
+                    ? 'text-plum'
+                    : 'text-gray-900 dark:text-gray-50'
+                }`}
                 onClick={onToggleNav}
               >
                 {link.title}
