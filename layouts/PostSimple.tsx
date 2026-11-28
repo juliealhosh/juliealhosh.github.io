@@ -40,7 +40,7 @@ export default function PostLayout({ content, next, prev, children }: LayoutProp
               {tags.map((tag, index) => (
                 <span
                   key={index}
-                  className="inline-flex items-center gap-x-1.5 rounded-md bg-base px-2 py-1 text-xs font-medium text-text"
+                  className="inline-flex items-center gap-x-1.5 rounded-md bg-gray-100 px-2 py-1 text-xs font-medium text-gray-900 dark:bg-gray-800 dark:text-gray-100"
                 >
                   <svg
                     className="fill-blue w-3 h-3"
