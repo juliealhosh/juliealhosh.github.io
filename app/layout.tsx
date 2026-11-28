@@ -4,6 +4,7 @@ import SectionContainer from '@/components/SectionContainer'
 import Footer from '@/components/Footer'
 import siteMetadata from '@/data/siteMetadata'
 import { ThemeProviders } from './theme-providers'
+import PageTransition from '@/components/PageTransition'
 import { Metadata } from 'next'
 import React from 'react'
 
@@ -57,7 +58,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SectionContainer>
             <div className="flex h-screen flex-col justify-between font-sans">
               <Header />
-              <main className="mb-auto">{children}</main>
+              <main className="mb-auto">
+                <PageTransition>{children}</PageTransition>
+              </main>
               <Footer />
             </div>
           </SectionContainer>

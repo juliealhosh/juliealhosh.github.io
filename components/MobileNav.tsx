@@ -1,10 +1,13 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import Link from './Link'
 import headerNavLinks from '@/data/headerNavLinks'
+import { isLinkActive } from '@/scripts/utils'
 
 const MobileNav = () => {
+  const pathname = usePathname()
   const [navShow, setNavShow] = useState(false)
   const [mounted, setMounted] = useState(false)
 
@@ -71,7 +74,12 @@ const MobileNav = () => {
             <div key={link.title} className="px-12 py-4">
               <Link
                 href={link.href}
-                className="text-2xl font-bold tracking-widest text-gray-900 dark:text-gray-50"
+                aria-current={isLinkActive(pathname, link.href) ? 'page' : undefined}
+                className={`text-2xl font-bold tracking-widest ${
+                  isLinkActive(pathname, link.href)
+                    ? 'text-violet-400 dark:text-violet-200'
+                    : 'text-gray-900 dark:text-gray-50'
+                }`}
                 onClick={onToggleNav}
               >
                 {link.title}

@@ -22,6 +22,14 @@
   @apply my-5;
 }
 
+.prose img {
+  @apply cursor-zoom-in rounded-lg shadow transition-transform duration-200;
+}
+
+.prose img:hover {
+  @apply scale-[1.02];
+}
+
 /* https://stackoverflow.com/questions/61083813/how-to-avoid-internal-autofill-selected-style-to-be-applied */
 input:-webkit-autofill,
 input:-webkit-autofill:focus {
