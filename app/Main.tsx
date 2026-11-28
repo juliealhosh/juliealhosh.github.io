@@ -25,7 +25,7 @@ export default function Home() {
           </p>
           <p className="max-w-md text-gray-900 dark:text-gray-50">
             I work on reinforcement learning (RL), continuous-time distributional RL, and robotics.
-            Currently applying foundation models to robotic bin picking. I did my MSc at McGill at
+            Currently working on behaviour cloning (BC) and RL models for robotic manipulation. I did my MSc at McGill at
             the Mobile Robotics Lab.
           </p>
         </div>
