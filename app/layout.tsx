@@ -15,6 +15,15 @@ export const metadata: Metadata = {
     template: `%s | ${siteMetadata.title}`,
   },
   description: siteMetadata.description,
+  icons: {
+    icon: [
+      { url: '/static/favicons/logo.svg', type: 'image/svg+xml' },
+      { url: '/static/favicons/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/static/favicons/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+    ],
+    shortcut: '/static/favicons/favicon.ico',
+    apple: '/static/favicons/apple-touch-icon.png',
+  },
   openGraph: {
     title: siteMetadata.title,
     description: siteMetadata.description,
@@ -52,7 +61,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang={siteMetadata.language} className={`scroll-smooth`} suppressHydrationWarning>
       <meta name="google-site-verification" content="Mmwkkno4E4k1cLp64vfpAF_goh-uXdD8lSyfMIgpihA" />
-      <link rel="icon" href="/static/favicons/favicon.ico" />
       <body className="bg-page text-fg antialiased">
         <ThemeProviders>
           <SectionContainer>
