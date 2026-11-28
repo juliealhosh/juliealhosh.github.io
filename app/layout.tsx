@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang={siteMetadata.language} className={`scroll-smooth`} suppressHydrationWarning>
       <meta name="google-site-verification" content="Mmwkkno4E4k1cLp64vfpAF_goh-uXdD8lSyfMIgpihA" />
       <link rel="icon" href="/static/favicons/favicon.ico" />
-      <body className="bg-gray-50 dark:bg-gray-950 text-text antialiased">
+      <body className="bg-page text-fg antialiased">
         <ThemeProviders>
           <SectionContainer>
             <div className="flex h-screen flex-col justify-between font-sans">

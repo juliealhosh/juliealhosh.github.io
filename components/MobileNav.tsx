@@ -39,7 +39,7 @@ const MobileNav = () => {
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 20 20"
           fill="currentColor"
-          className="text-text h-8 w-8"
+          className="text-fg h-8 w-8"
         >
           <path
             fillRule="evenodd"
@@ -77,7 +77,7 @@ const MobileNav = () => {
                 aria-current={isLinkActive(pathname, link.href) ? 'page' : undefined}
                 className={`text-2xl font-bold tracking-widest ${
                   isLinkActive(pathname, link.href)
-                    ? 'text-violet-400 dark:text-violet-200'
+                    ? 'text-plum'
                     : 'text-gray-900 dark:text-gray-50'
                 }`}
                 onClick={onToggleNav}

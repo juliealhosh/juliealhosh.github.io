@@ -9,7 +9,7 @@ const projects = projectsData.filter((p) => p.type !== 'paper')
 
 const Section = ({ title, items }: { title: string; items: typeof projectsData }) => (
   <section>
-    <h2 className="mb-2 text-lg font-semibold text-gray-900 dark:text-gray-50">{title}</h2>
+    <h2 className="mb-2 text-lg font-semibold text-plum">{title}</h2>
     <ul className="divide-y divide-gray-200 dark:divide-gray-800">
       {items.map((d) => (
         <li key={d.title}>

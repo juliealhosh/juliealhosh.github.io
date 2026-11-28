@@ -61,7 +61,7 @@ const SearchButton = () => {
   return (
     <>
       <button aria-label="Search" onClick={() => setOpen(true)}>
-        <MagnifyingGlassIcon className="h-5 w-5 text-gray-900 hover:text-violet-400 dark:text-gray-200 dark:hover:text-violet-200" />
+        <MagnifyingGlassIcon className="h-5 w-5 text-gray-700 hover:text-plum dark:text-gray-300 dark:hover:text-plum" />
       </button>
       {open &&
         createPortal(
@@ -108,7 +108,7 @@ const SearchButton = () => {
                         key={item.url}
                         href={item.url}
                         onClick={() => setOpen(false)}
-                        className="block rounded-md px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800"
+                        className="block rounded-md px-3 py-2 hover:bg-dusty/10 dark:hover:bg-dusty/10"
                       >
                         <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
                           {item.title}
@@ -132,7 +132,7 @@ const SearchButton = () => {
                         key={item.url}
                         href={item.url}
                         onClick={() => setOpen(false)}
-                        className="block rounded-md px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800"
+                        className="block rounded-md px-3 py-2 hover:bg-dusty/10 dark:hover:bg-dusty/10"
                       >
                         <p className="text-sm font-medium text-gray-900 dark:text-gray-100">
                           {item.title}

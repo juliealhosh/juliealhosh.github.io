@@ -17,7 +17,7 @@ const Header = () => {
       <div>
         <Link
           href="/"
-          className="text-lg font-semibold tracking-tight text-gray-900 hover:text-gray-600 dark:text-gray-100 dark:hover:text-gray-300 sm:text-xl"
+          className="text-lg font-semibold tracking-tight text-gray-900 hover:text-plum dark:text-gray-100 dark:hover:text-plum sm:text-xl"
         >
           {siteMetadata.headerTitle}
         </Link>
@@ -29,10 +29,8 @@ const Header = () => {
             href={link.href}
             aria-current={isLinkActive(pathname, link.href) ? 'page' : undefined}
             className={`hidden sm:block font-medium font-semibold ${
-              isLinkActive(pathname, link.href)
-                ? 'text-violet-400 dark:text-violet-200'
-                : 'text-gray-900 dark:text-gray-200'
-            } hover:text-violet-400 dark:hover:text-violet-200`}
+              isLinkActive(pathname, link.href) ? 'text-plum' : 'text-gray-900 dark:text-gray-200'
+            } hover:text-plum dark:hover:text-plum`}
           >
             {link.title}
           </Link>

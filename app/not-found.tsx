@@ -21,23 +21,23 @@ const links = [
 export default function NotFound() {
   return (
     <>
-      <main className="mx-auto text-text w-full max-w-7xl px-6 pb-16 sm:pb-24 lg:px-8">
+      <main className="mx-auto text-fg w-full max-w-7xl px-6 pb-16 sm:pb-24 lg:px-8">
         <div className="mx-auto mt-20 max-w-2xl text-center sm:mt-24">
-          <p className="text-base font-semibold leading-8 text-cyan">404</p>
+          <p className="text-base font-semibold leading-8 text-dusty">404</p>
           <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">
             This page does not exist
           </h1>
-          <p className="mt-4 text-text leading-7 sm:mt-6 sm:text-lg sm:leading-8">
+          <p className="mt-4 text-fg leading-7 sm:mt-6 sm:text-lg sm:leading-8">
             Sorry, I don't have the page you are looking for. Below are the categories of the site.
           </p>
         </div>
         <div className="mx-auto mt-6 flow-root max-w-lg sm:mt-20">
           <h2 className="sr-only">Popular pages</h2>
-          <ul className="-mt-6 divide-y divide-overlay1 border-base">
+          <ul className="-mt-6 divide-y divide-gray-200 dark:divide-gray-800 border-gray-200 dark:border-gray-800">
             {links.map((link, linkIdx) => (
               <li key={linkIdx} className="relative flex gap-x-6 py-6">
                 <div className="flex h-10 w-10 flex-none items-center justify-center rounded-lg shadow-sm ring-1 ring-gray-900/10">
-                  <link.icon className="h-6 w-6 text-cyan" aria-hidden="true" />
+                  <link.icon className="h-6 w-6 text-dusty" aria-hidden="true" />
                 </div>
                 <div className="flex-auto">
                   <h3 className="text-sm font-semibold leading-6">
@@ -55,7 +55,7 @@ export default function NotFound() {
             ))}
           </ul>
           <div className="mt-10 flex justify-center">
-            <Link href="/" className="text-sm font-semibold leading-6 text-cyan">
+            <Link href="/" className="text-sm font-semibold leading-6 text-dusty">
               <span aria-hidden="true">&larr;</span>
               Back to home
             </Link>

@@ -13,7 +13,7 @@ const links = [
 ]
 
 const inlineLink =
-  'text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900 dark:text-gray-100 dark:decoration-gray-600 dark:hover:decoration-gray-100'
+  'text-plum underline decoration-dusty/40 underline-offset-4 transition-colors hover:decoration-dusty'
 
 export default function Home() {
   return (
@@ -65,12 +65,12 @@ export default function Home() {
       </section>
 
       <section>
-        <h2 className="mb-6 text-lg font-semibold text-gray-900 dark:text-gray-50">Publications</h2>
+        <h2 className="mb-6 text-lg font-semibold text-plum">Publications</h2>
         <ul className="space-y-6">
           {publications.map((pub) => (
             <li key={pub.title}>
               <a href={pub.href} className="group block">
-                <p className="font-medium leading-snug text-gray-900 group-hover:underline group-hover:underline-offset-4 dark:text-gray-100">
+                <p className="font-medium leading-snug text-gray-900 group-hover:text-plum dark:text-gray-100 dark:group-hover:text-plum">
                   {pub.title}
                 </p>
                 <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{pub.venue}</p>
@@ -81,7 +81,7 @@ export default function Home() {
       </section>
 
       <section>
-        <h2 className="mb-5 text-lg font-semibold text-gray-900 dark:text-gray-50">Tools</h2>
+        <h2 className="mb-5 text-lg font-semibold text-plum">Tools</h2>
         <SkillBadges />
       </section>
     </div>

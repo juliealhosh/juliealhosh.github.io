@@ -23,7 +23,7 @@ const Card = ({ title, description, imgSrc, href, venue }: CardProps) => {
         </div>
       )}
       <div className="min-w-0 space-y-1.5">
-        <h3 className="font-medium leading-snug text-gray-900 group-hover:underline group-hover:underline-offset-4 dark:text-gray-100">
+        <h3 className="font-medium leading-snug text-gray-900 group-hover:text-plum dark:text-gray-100 dark:group-hover:text-plum">
           {title}
         </h3>
         {venue && <p className="text-sm text-gray-500 dark:text-gray-400">{venue}</p>}

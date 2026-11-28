@@ -24,14 +24,14 @@ export default function PostMinimal({ content, next, prev, children }: LayoutPro
               <PageTitle>{title}</PageTitle>
             </div>
           </div>
-          <div className="prose text-text max-w-none py-4 dark:prose-invert">{children}</div>
+          <div className="prose text-fg max-w-none py-4 dark:prose-invert">{children}</div>
           <footer>
             <div className="flex flex-col text-sm font-medium sm:flex-row sm:justify-between sm:text-base">
               {prev && prev.slug && (
                 <div className="pt-4 xl:pt-8">
                   <Link
                     href={`/blog/${prev.slug}`}
-                    className="text-pink hover:text-teal"
+                    className="text-plum hover:text-dusty"
                     aria-label={`Previous post: ${prev.title}`}
                   >
                     &larr; {prev.title}
@@ -42,7 +42,7 @@ export default function PostMinimal({ content, next, prev, children }: LayoutPro
                 <div className="pt-4 xl:pt-8">
                   <Link
                     href={`/blog/${next.slug}`}
-                    className="text-pink hover:text-teal"
+                    className="text-plum hover:text-dusty"
                     aria-label={`Next post: ${next.title}`}
                   >
                     {next.title} &rarr;

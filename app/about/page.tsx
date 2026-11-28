@@ -15,7 +15,7 @@ export default function Page() {
       <meta httpEquiv="refresh" content="0; url=/" />
       <p className="py-12 text-gray-700 dark:text-gray-300">
         This page has moved to the{' '}
-        <Link href="/" className="underline underline-offset-4">
+        <Link href="/" className="text-plum underline decoration-dusty/40 underline-offset-4">
           home page
         </Link>
         .

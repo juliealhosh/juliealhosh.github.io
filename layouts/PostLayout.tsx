@@ -55,7 +55,10 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
           </ScrollReveal>
           <div className="grid-rows-[auto_1fr] divide-y divide-gray-200 pb-8 dark:divide-gray-700 xl:grid xl:grid-cols-4 xl:gap-x-6 xl:divide-y-0">
             <div className="divide-y divide-gray-200 dark:divide-gray-700 xl:col-span-3 xl:row-span-2 xl:pb-0">
-              <ScrollReveal delay={50} className="prose text-text max-w-none pb-8 pt-10 dark:prose-invert">
+              <ScrollReveal
+                delay={50}
+                className="prose text-fg max-w-none pb-8 pt-10 dark:prose-invert"
+              >
                 <PostImageLightbox>{children}</PostImageLightbox>
               </ScrollReveal>
             </div>
@@ -77,20 +80,20 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                   <div className="flex justify-between py-4 xl:block xl:space-y-8 xl:py-8">
                     {prev && prev.slug && (
                       <div>
-                        <h2 className="text-xs uppercase tracking-wide text-subtext1">
+                        <h2 className="text-xs uppercase tracking-wide text-muted">
                           Previous Article
                         </h2>
-                        <div className="text-cyan hover:text-teal">
+                        <div className="text-dusty hover:text-dusty">
                           <Link href={`/blog/${prev.slug}`}>{prev.title}</Link>
                         </div>
                       </div>
                     )}
                     {next && next.slug && (
                       <div>
-                        <h2 className=" text-xs uppercase tracking-wide text-subtext1">
+                        <h2 className=" text-xs uppercase tracking-wide text-muted">
                           Next Article
                         </h2>
-                        <div className="text-cyan hover:text-teal">
+                        <div className="text-dusty hover:text-dusty">
                           <Link href={`/blog/${next.slug}`}>{next.title}</Link>
                         </div>
                       </div>
@@ -101,7 +104,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
               <div className="pt-4 xl:pt-8">
                 <Link
                   href={`/blog/`}
-                  className="text-pink hover:text-teal"
+                  className="text-plum hover:text-dusty"
                   aria-label="Back to the blog"
                 >
                   &larr; Back to the blog

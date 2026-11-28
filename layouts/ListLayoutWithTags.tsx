@@ -84,7 +84,7 @@ export default function ListLayoutWithTags({
     <>
       <div>
         <div className="pb-6 pt-6">
-          <h1 className="sm:hidden text-3xl font-extrabold leading-9 tracking-tight text-pink sm:text-4xl sm:leading-10 md:text-6xl md:leading-14">
+          <h1 className="sm:hidden text-3xl font-extrabold leading-9 tracking-tight text-plum sm:text-4xl sm:leading-10 md:text-6xl md:leading-14">
             {title}
           </h1>
         </div>
@@ -92,7 +92,7 @@ export default function ListLayoutWithTags({
           <div className="hidden max-h-screen h-full sm:flex flex-wrap bg-suface0 dark:bg-gray-800/50 shadow-2xl pt-5 dark:shadow-gray-400/50 rounded min-w-[280px] max-w-[280px] overflow-auto">
             <div className="py-4 px-6">
               {pathname.includes('/blog') ? ( // Simplified check
-                <h3 className="text-pink font-bold uppercase">All Posts</h3>
+                <h3 className="text-plum font-bold uppercase">All Posts</h3>
               ) : (
                 <Link
                   href={`/blog`}
@@ -108,7 +108,7 @@ export default function ListLayoutWithTags({
                     <li key={t} className="my-3">
                       <Link
                         href={`/tags/${slug(t)}`}
-                        className={`py-2 px-3 uppercase text-sm font-medium ${isActive ? 'text-cyan font-bold' : 'text-text hover:text-cyan'}`}
+                        className={`py-2 px-3 uppercase text-sm font-medium ${isActive ? 'text-dusty font-bold' : 'text-fg hover:text-plum'}`}
                         aria-label={`View posts tagged ${t}`}
                         aria-current={isActive ? 'page' : undefined} // Improved accessibility
                       >
@@ -136,7 +136,7 @@ export default function ListLayoutWithTags({
                       <div className="space-y-3">
                         <div>
                           <h2 className="text-2xl font-bold leading-8 tracking-tight">
-                            <Link href={`/blog/${slug}`} className="text-pink">
+                            <Link href={`/blog/${slug}`} className="text-plum">
                               {title}
                             </Link>
                           </h2>
@@ -146,7 +146,7 @@ export default function ListLayoutWithTags({
                             ))}
                           </div>
                         </div>
-                        <div className="prose max-w-none text-subtext1">{summary}</div>
+                        <div className="prose max-w-none text-muted">{summary}</div>
                       </div>
                     </article>
                   </li>

@@ -8,7 +8,7 @@ const Tag = ({ text }: Props) => {
   return (
     <Link
       href={`/tags/${slug(text)}`}
-      className="mr-3 text-sm font-medium uppercase text-cyan hover:text-teal"
+      className="mr-3 text-sm font-medium uppercase text-dusty hover:text-dusty"
     >
       {text.split(' ').join('-')}
     </Link>
