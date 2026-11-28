@@ -1,0 +1,26 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/0-hmmjvktqi55.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:I[22016,["$3"],""]
+b:I[97367,["$3"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$3"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$3"],"$11"]
+13:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"space-y-8 py-12","children":[["$","h1",null,{"className":"text-3xl font-semibold tracking-tight text-gray-900 dark:text-gray-50","children":"Tags"}],["$","ul",null,{"className":"flex flex-wrap gap-x-6 gap-y-3","children":[["$","li","robotics",{"children":["$","$La",null,{"href":"/tags/robotics","className":"text-dusty hover:text-plum dark:hover:text-plum","aria-label":"View posts tagged robotics","children":["#","robotics"," ",["$","span",null,{"className":"text-sm text-gray-400 dark:text-gray-500","children":2}]]}]}],["$","li","conference",{"children":["$","$La",null,{"href":"/tags/conference","className":"text-dusty hover:text-plum dark:hover:text-plum","aria-label":"View posts tagged conference","children":["#","conference"," ",["$","span",null,{"className":"text-sm text-gray-400 dark:text-gray-500","children":2}]]}]}],["$","li","workshop",{"children":["$","$La",null,{"href":"/tags/workshop","className":"text-dusty hover:text-plum dark:hover:text-plum","aria-label":"View posts tagged workshop","children":["#","workshop"," ",["$","span",null,{"className":"text-sm text-gray-400 dark:text-gray-500","children":1}]]}]}],["$","li","field_trials",{"children":["$","$La",null,{"href":"/tags/field_trials","className":"text-dusty hover:text-plum dark:hover:text-plum","aria-label":"View posts tagged field_trials","children":["#","field_trials"," ",["$","span",null,{"className":"text-sm text-gray-400 dark:text-gray-500","children":1}]]}]}],["$","li","rl",{"children":["$","$La",null,{"href":"/tags/rl","className":"text-dusty hover:text-plum dark:hover:text-plum","aria-label":"View posts tagged rl","children":["#","rl"," ",["$","span",null,{"className":"text-sm text-gray-400 dark:text-gray-500","children":1}]]}]}]]}]]}],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$8"}}]]
+1:[["children",{"s":"tags","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Tags | Julie Alhosh"}],["$","meta","1",{"name":"description","content":"Julie Alhosh is a Physical AI Research Scientist at Vention, working on reinforcement learning and robotic manipulation."}],["$","meta","2",{"property":"og:title","content":"Tags | Julie Alhosh"}],["$","meta","3",{"property":"og:description","content":"Things I blog about"}],["$","meta","4",{"property":"og:url","content":"https://juliealhosh.github.io/tags"}],["$","meta","5",{"property":"og:site_name","content":"Julie Alhosh"}],["$","meta","6",{"property":"og:locale","content":"en_US"}],["$","meta","7",{"property":"og:image","content":"https://juliealhosh.github.io/static/images/banner.png"}],["$","meta","8",{"property":"og:type","content":"website"}],["$","meta","9",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","10",{"name":"twitter:title","content":"Tags | Julie Alhosh"}],["$","meta","11",{"name":"twitter:description","content":"Things I blog about"}],["$","meta","12",{"name":"twitter:image","content":"https://juliealhosh.github.io/static/images/banner.png"}],["$","link","13",{"rel":"shortcut icon","href":"/static/favicons/favicon.ico"}],["$","link","14",{"rel":"icon","href":"/static/favicons/logo.svg","type":"image/svg+xml"}],["$","link","15",{"rel":"icon","href":"/static/favicons/favicon-32x32.png","sizes":"32x32","type":"image/png"}],["$","link","16",{"rel":"icon","href":"/static/favicons/favicon-16x16.png","sizes":"16x16","type":"image/png"}],["$","link","17",{"rel":"apple-touch-icon","href":"/static/favicons/apple-touch-icon.png"}],["$","$L13","18",{}]]}]}],null]}],null]}],"p":"$@14","v":null,"s":"$8"}},"a":"$@15","u":"$@16","b":"pGRON_LTJqSojqI5DSkgS"}
+d:null
+16:true
+8:300
+8:C
+15:0
+6:"$undefined"
+14:"$undefined"
+e:"$undefined"
